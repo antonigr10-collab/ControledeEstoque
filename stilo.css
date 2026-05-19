@@ -1,0 +1,164 @@
+/* Configurações Gerais da Página */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    /* imagem do gás do fernando sem gás */
+    /* background-image: url('https://png.pngtree.com/thumb_back/fh260/background/20240522/pngtree-ai-generated-cyber-security-and-data-privacy-lock-symbol-and-protection-image_15692197.jpg'); */
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+/* Caixa principal que centraliza o conteúdo do sisteminho */
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+h1,
+h2 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+/* Formulário e Espaçamento dos Inputs */
+.input-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #34495e;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    /* Impede que o padding aumente o tamanho real do input */
+}
+
+/* Alinha a quantidade, preço e categoria em 3 colunas iguais */
+.grid-notas {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+/* Estilização Geral dos Botões */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+/* Botão principal de Salvar */
+#btnSalvar {
+    background-color: #27ae60;
+    color: white;
+}
+
+#btnSalvar:hover {
+    background-color: #219150;
+}
+
+/* Botão de Limpar Campos */
+.btn-secundario {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.btn-secundario:hover {
+    background-color: #7f8c8d;
+    /* Escurece o cinza de leve ao passar o mouse */
+}
+
+/* Visual dos cards que mostram os produtos salvos */
+.produto-card {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.produto-card:hover {
+    transform: scale(1.02);
+    /* Efeito de zoom de leve quando passa o mouse */
+}
+
+/* Estilo para destacar os produtos com estoque menor que 5 */
+.produto-card.estoque-baixo {
+    border-left: 8px solid #e74c3c;
+    /* Borda vermelha chamativa na esquerda */
+    background-color: #fdf2f2;
+    /* Fundo avermelhado bem suave */
+}
+
+/* Botões de Ação que ficam dentro do card do produto */
+.acoes button {
+    width: auto;
+    padding: 6px 12px;
+    margin-left: 5px;
+    margin-top: 0;
+    /* Remove a margem superior de 10px para alinhar perfeitamente no card */
+    font-size: 0.85em;
+}
+
+.btn-editar {
+    background-color: #f1c40f;
+    color: #333;
+}
+
+.btn-editar:hover {
+    background-color: #d4ac0d;
+}
+
+.btn-excluir {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.btn-excluir:hover {
+    background-color: #c0392b;
+}
+
+/* Mensagens de processamento, sucesso ou erro */
+#statusMsg {
+    text-align: center;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #2980b9;
+}
+
+/* Botão de listar os produtos ordenados analfabeticamente */
+.btn-listar {
+    background-color: #3498db;
+    color: white;
+    font-size: 0.9em;
+    padding: 8px 15px !important;
+}
+
+.btn-listar:hover {
+    background-color: #2980b9;
+}

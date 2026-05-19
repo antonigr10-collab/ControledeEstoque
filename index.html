@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque do fernando sem gas</title>
+    <!-- CSS e JS do projeto -->
+    <link rel="stylesheet" href="stilo.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="container">
+        <form id="meuForm">
+            <h1>Controle de Estoque</h1>
+
+            <!-- Campo pro nome do produto -->
+            <div class="input-group">
+                <label for="nome">Nome do Produto</label>
+                <input type="text" id="nome" placeholder="Ex: Teclado Mastodontico kk" required>
+            </div>
+
+            <!-- Grid pra organizar os campos menores lado a lado -->
+            <div class="grid-notas">
+                <div class="input-group">
+                    <label for="quantidade">Quantidade</label>
+                    <!-- step="1" força a aceitar só números inteiros porém perguntar ao Fernando sem gas na questão de produtos que são vendido em M² -->
+                    <input type="number" id="quantidade" min="0" step="any" required>
+                </div>
+                <div class="input-group">
+                    <label for="preco">Preço Unitário</label>
+                    <!-- step="0.01" pra deixar colocar os centavos -->
+                    <input type="number" id="preco" min="0" step="0.01" required>
+                </div>
+                <div class="input-group">
+                    <label for="categoria">Categoria</label>
+                    <input type="text" id="categoria" placeholder="Ex: Eletronicos (tecnoloudia kkk)" required>
+                </div>
+            </div>
+
+            <!-- Onde vai aparecer o cálculo de Quantidade x Preço pelo java -->
+            <div id="resultadoCalculo" style="margin: 10px 0; font-weight: bold;">
+                Total em Estoque: R$ <span id="valorTotal">0.00</span>
+            </div>
+
+            <!-- Botões de ação do formulário -->
+            <button type="submit" id="btnSalvar">Calcular e Salvar</button>
+            <button type="button" onclick="window.apagarCampos()" class="btn-secundario">Limpar Campos</button>
+
+            <!-- Tagzinha pra mostrar mensagens de sucesso ou erro pro usuário -->
+            <p id="statusMsg"></p>
+        </form>
+
+        <!-- Seção que exibe os dados salvos do banco/local -->
+        <section class="lista-container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>Registros Salvos</h2>
+                <!-- Botão que puxa os produtos ordenados em ordem alfabética -->
+                <button type="button" onclick="carregarRegistros()" class="btn-listar" style="width: auto; margin: 0;">
+                    <!-- Aqui o professor alexandre de morais vai poder clicar pra aparecer a lista de produtos cadastrados -->
+                    Listar Produtos (A-Z)
+                </button>
+            </div>
+            <!-- Aqui dentro o JS vai injetar a lista dos produtos cadastrados -->
+            <div id="listaProdutos"></div>
+        </section>
+    </div>
+
+</body>
+
+</html>
